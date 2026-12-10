@@ -29,7 +29,7 @@ thread-attachment design.
 
 ## Compiling
 - CMake 3.20 or newer.
-- Moss framework 0.1.0
+- CMoss framework
 - C 99
 - C++ 17
 
