@@ -31,7 +31,8 @@ thread-attachment design.
 - CMake 3.20 or newer.
 - CMoss framework
 - C 99
-- C++ 17
+- Java 25
+- jextract 
 
 ## License
 The project is distributed under the [MIT license](LICENSE).
