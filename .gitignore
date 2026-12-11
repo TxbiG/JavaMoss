@@ -1,0 +1,38 @@
+build/build
+
+# Compiled Java Files
+*.class
+*.jar
+*.war
+*.nar
+*.ear
+*.log
+hs_err_pid*
+replay_pid*
+
+# Native Shared Libraries (JNI)
+*.so
+*.so.*
+*.dylib
+*.dll
+*.o
+*.obj
+
+# Generated JNI Headers (e.g., from javac -h)
+*_jni.h
+
+# Build Tools (Maven & Gradle)
+target/
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDEs & OS
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.DS_Store
+Thumbs.db
