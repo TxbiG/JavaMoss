@@ -20,8 +20,8 @@ jobs:
       - name: Checkout Moss (dependency)
         uses: actions/checkout@v4
         with:
-          repository: TxbiG/Moss
-          path: Moss
+          repository: TxbiG/CMoss
+          path: CMoss
           submodules: recursive
 
       - name: Set up Java Development Kit (for JNI)
@@ -51,7 +51,7 @@ jobs:
           cmake -S . -B build
           -G Ninja
           -DCMAKE_BUILD_TYPE=Release
-          -DMOSS_FRAMEWORK_DIR="${{ github.workspace }}/Moss"
+          -DMOSS_FRAMEWORK_DIR="${{ github.workspace }}/CMoss"
 
       - name: Build JavaMoss
         run: cmake --build build --config Release
