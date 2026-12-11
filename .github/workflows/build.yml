@@ -1,4 +1,4 @@
-name: Build JavaMoss
+name: Build
 
 on:
   push:
