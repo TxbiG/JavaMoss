@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.20)
 project(JavaMoss LANGUAGES CXX)
 
+option(JAVAMOSS_ASAN "Enable ASan + UBSan for native JNI bridge" OFF)
+
 if(DEFINED MOSS_FRAMEWORK_DIR)
     set(MOSS_ROOT "${MOSS_FRAMEWORK_DIR}" CACHE PATH "Path to the MossFramework checkout" FORCE)
 else()
@@ -9,6 +11,11 @@ endif()
 
 if(NOT EXISTS "${MOSS_ROOT}/CMakeLists.txt")
     message(FATAL_ERROR "MOSS_ROOT must point to a MossFramework checkout: ${MOSS_ROOT}")
+endif()
+
+if(JAVAMOSS_ASAN)
+    add_compile_options(-fsanitize=address,undefined -fno-omit-frame-pointer -g)
+    add_link_options(-fsanitize=address,undefined)
 endif()
 
 find_package(JNI REQUIRED)
