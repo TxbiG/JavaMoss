@@ -1,0 +1,22 @@
+name: JavaMoss Sanitizers
+on: [push, pull_request]
+
+jobs:
+  asan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+      - name: Build Native JNI Library with ASan
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Debug -DJAVAMOSS_ASAN=ON && cmake --build build -j
+      - name: Run Maven Tests with ASan Preloaded
+        run: |
+          ASAN_LIB=$(gcc -print-file-name=libasan.so)
+          LD_PRELOAD=$ASAN_LIB \
+          ASAN_OPTIONS="detect_leaks=0:handle_segv=0:allow_user_segv_handler=1" \
+          UBSAN_OPTIONS="print_stacktrace=1:halt_on_error=1" \
+          mvn test -Djava.library.path=build
+
